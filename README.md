@@ -93,3 +93,15 @@ TBA
 
 ### Laser Output
 TBA
+
+### AI Statement
+This project was **assisted** by AI. That means that AI was used to: 
+- Search for relevant resources
+- Help in debugging code
+- Help with finding mistakes in derivations 
+- Help with MATLAB syntax and finding relevant documentation 
+- Generate code snippets used as **examples** to base my own code on 
+
+AI was **not** used to do derivations in totality (or even in part) or generate code to be used without human input, or otherwise reduce the mental load of this project. Anything put into this project and/or published here has been created or fully understood by me (in the cases where an AI chatbot finds a mistake in my derivation and I subsequently fix it). 
+
+This project is meant to expand my understanding of laser behavior and put it to practice. Any AI use was in accordance with the fact that my main goal is to *learn* rather than to simply create useful software or complete a project. Personally, I model my use of AI around what I would ask and/or receive from a Course Assistant: it is here to help in my understanding and can point me in the right direction or give an example of something, however having it do the work for me invalidates the point of this project. 
