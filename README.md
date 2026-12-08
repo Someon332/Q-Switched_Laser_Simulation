@@ -25,7 +25,7 @@ $$ Q_C = CV_C$$ $$ V_R = K_0 \sqrt {I(t)}$$ $$V_L = LI'(t)$$
 
 Where $K_0$ is the lamp-impedance parameter given by:
 
-$$K_0 =1.28(\frac{F}{G})^{0.2}(\frac{S}{d})$$ 
+$$K_0 =1.28\left(\frac{F}{G}\right)^{0.2}\left(\frac{S}{d}\right)$$
 
 Where F is the gas-fill pressure in torr, G has the value 450 for xenon and 850 for krypton, S is the arc length in millimeters, and d is the inside bore diameter in millimeters.
 
@@ -62,6 +62,7 @@ x' = Ax
 $$
 
 Where our initial conditions are:
+
 $$ 
 x(0) = 
 \begin{bmatrix}
