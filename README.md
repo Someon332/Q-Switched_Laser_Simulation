@@ -81,7 +81,9 @@ $$ C =\left(\frac{0.09E_0{t_p}^2}{{K_0}^4}\right)^{\frac{1}{3}}$$ $$L = \frac{{t
 
 Where $E_0$ is the desired pulse energy, $t_p$ is the desired pulse duration defined as the time between the leading and trailing edges of the peak at 10% of the maximum amplitude, and $K_0$ is the lamp-impedance parameter defined above.
 
-Since these equations were derived through experiment, we can validate our model and assumptions by checking if, calculating these values of $C, L$, and $V$ with the above equations, we obtain a graph of $I(t)$ that is critically damped. Indeed, we obtain an approximately critically damped current pulse when running the simulations with $C, L$, and $V$ defined as above. There is some error, particularly with some negative current after the pulse, however the error is small in magnitude compared to the amplitude of the pulse. 
+Since these equations were derived through experiment, we can validate our model and assumptions by checking if, calculating these values of $C, L$, and $V$ with the above equations, we obtain a graph of $I(t)$ that is critically damped. Indeed, we obtain an approximately critically damped current pulse when running the simulations with $C, L$, and $V$ defined as above. There is some error, particularly with some negative current after the pulse, however the error is small in magnitude compared to the amplitude of the pulse. An example output graph is shown below.
+
+<img width="669" height="439" alt="image" src="https://github.com/user-attachments/assets/48491d4f-67ca-412f-aca6-230b7db9d833" />
 
 This software automatically calculates the necessary parameters for a critically-damped circuit given the necessary inputs to calculate $K_0$ and graphs the resulting pulse. Another function is included to insert arbitrary values to simulate a single-mesh PFN with non-ideal $C, L$, or $V$.
 
