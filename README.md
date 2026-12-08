@@ -87,6 +87,11 @@ Since these equations were derived through experiment, we can validate our model
 
 This software automatically calculates the necessary parameters for a critically-damped circuit given the necessary inputs to calculate $K_0$ and graphs the resulting pulse. Another function is included to insert arbitrary values to simulate a single-mesh PFN with non-ideal $C, L$, or $V$.
 
+<img width="678" height="434" alt="image" src="https://github.com/user-attachments/assets/1b072883-8da5-48bb-b5db-029e808c4555" />
+
+Using the arbitrary electrical values function we can construct a parameter sweep over some values of C. We can see that this simulation is capable of simulating 'true' critically damped circuits, however that they do not fully line up with the empirical equations. This further demonstrates that some error is introduced by the wall-stabilized plasma assumption we make, however it is also seen that the error is not too large and that this simulation is still useful. 
+
+The two graphs shown here are included in main.mlx. Ignore the capacitance in the title for the parameter sweep; it displays the first capacitance value shown. This is a known bug and I will fix it when I get a chance, but have not yet since it is only an error when you are graphing multiple simulations on a single graph. If you show them on different graphs the title is correct.  
 ### Flashlamp Emission
 TBA
 
