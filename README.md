@@ -18,13 +18,71 @@ The pulse forming network (PFN) is the circuit that generates the current to dri
 
 The reason this is difficult to do is because the flashlamp is not a traditional circuit element; it conducts electricity by generating a Xenon plasma. This means that the resistance of the flashlamp is dependent on the current flowing through it. However, the resistance of the flashlamp *also* determines the current flowing through it. 
 
-This can be modelled using a set of coupled first-order ODEs. It can also be modelled as a second-order ODE, but it was simplified to a system of first-order ODEs so standard MATLAB solvers could be used. 
+This can be modelled using a set of coupled first-order ODEs. 
+We start with a few given equations. The derivation of these will not be detailed here as it is beyond the scope of this project. 
 
-[insert math derivation]
+$$ Q_C = CV_C$$ $$ V_R = K_0 \sqrt {I(t)}$$ $$V_L = LI'(t)$$
 
-Important to note is that we are treating the plasma in the flashlamp as wall-stabilized. Flashlamp operation in practice is usually done in two steps. First, a trigger pulse of ~>8kV is sent across the flashlamp to generate a plasma filament. Once the filament is generated, the main pulse from the PFN* can be sent through, which is what generates the light we need to pump the Nd:YAG. The resistance (and thus governing equations) while the plasma filament is still growing, called the wall-unstabilized regime, is more complex and depends on plasma density, cross section, among more factors. I was not able to find a good resource on this that I could parse, so this model assumes the plasma behaves as if it is wall-stabilized the entire time. The model described above produces results that line up fairly well with equations for L and C derived through experiment so I am leaving it here. 
+Where $K_0$ is the lamp-impedance parameter given by:
 
-*Technically the PFN is both parts. I am referring to just the RLC-network as the PFN here
+$$K_0 =1.28(\frac{F}{G})^{0.2}(\frac{S}{d})$$ 
+
+Where F is the gas-fill pressure in torr, G has the value 450 for xenon and 850 for krypton, S is the arc length in millimeters, and d is the inside bore diameter in millimeters.
+
+Starting with Kirchhoff's Voltage Law, we can find the characteristic ODE for this system:
+
+$$V_C = V_R + V_L$$ $$V_C = K_0\sqrt{I(t)} + LI'(t)$$ $$\frac{dV_C}{dt} = \frac{K_0}{2\sqrt{I(t)}}I'(t) + LI''(t)$$ $$-\frac{I(t)}{C} = \frac{K_0}{2\sqrt{I(t)}}I'(t) + LI''(t)$$ $$I''(t) = -\frac{I(t)}{LC} -\frac{K_0}{2L\sqrt{I(t)}}I'(t) $$
+
+However, most ODE solvers cannot directly numerically model second order ODEs. To allow MATLAB to solve this, we define two new variables: 
+
+$$T_1 = I(t)$$ $$T_2 = I'(t)$$
+
+And substitute them into our second-order ODE to form a set of coupled first-order ODEs:
+
+$$T'_2 = -\frac{T_1}{LC} - \frac{K_0}{2L\sqrt{T_1}}T_2$$$$T'_1 = T_2$$
+
+We can then construct matrices with these to pass into our ODE solver of choice:
+
+$$ 
+A = 
+\begin{bmatrix}
+0 & 1 \\
+-\frac{1}{LC} & -\frac{K_0}{2L\sqrt{T_1}} \\
+\end{bmatrix}
+$$
+$$ 
+x = 
+\begin{bmatrix}
+T_1 \\
+T_2 \\
+\end{bmatrix}
+$$
+$$
+x' = Ax
+$$
+
+Where our initial conditions are:
+$$ 
+x(0) = 
+\begin{bmatrix}
+0 \\
+\frac{V_0}{L} \\
+\end{bmatrix}
+$$
+
+For numerical solvers, we cannot actually set the initial condition of $I(0) = 0$. Instead, we can set it to some small initial value. From testing, the initial value of current, as long as it is not zero and is significantly below 1, does not affect the behavior of the circuit in simulation significantly. The reason these equations break down when extended to $t=0$ is because these equations are for a wall-stabilized regime of plasma, which cannot exist without current to maintain it. 
+
+This simulation makes the assumption that we can treat the resistance of the flashlamp as if the plasma is *always* wall-stabilized, while in reality there exists some time during the pulse where the plasma is still expanding to fill the inner diameter of the flashlamp. The reason I did this is because the equations governing the resistance of the flashlamp are much more complex when the plasma is not wall stabilized, and I was not able to find a good source to understand them well enough to implement into this project (although much effort was expended... perhaps in a future version when I have more time).
+
+One reason so much time and effort has been put into understanding flashlamp behavior is to be able to design critically-damped circuits around them. For laser pumping, we (generally) want the most amount of energy emitted in the shortest amount of time, whilst also avoiding ringing which could damage components. For this reason, a set of equations to determine the necessary $C, L,$ and $V_0$ for a critically-damped circuit have been developed through experimental data:
+
+$$ C =\left(\frac{0.09E_0{t_p}^2}{{K_0}^4}\right)^{\frac{1}{3}}$$ $$L = \frac{{t_p}^2}{9C}$$ $$V = \left( \frac{2E_0}{C}\right)^{\frac{1}{2}}$$
+
+Where $E_0$ is the desired pulse energy, $t_p$ is the desired pulse duration defined as the time between the leading and trailing edges of the peak at 10% of the maximum amplitude, and $K_0$ is the lamp-impedance parameter defined above.
+
+Since these equations were derived through experiment, we can validate our model and assumptions by checking if, calculating these values of $C, L$, and $V$ with the above equations, we obtain a graph of $I(t)$ that is critically damped. Indeed, we obtain an approximately critically damped current pulse when running the simulations with $C, L$, and $V$ defined as above. There is some error, particularly with some negative current after the pulse, however the error is small in magnitude compared to the amplitude of the pulse. 
+
+This software automatically calculates the necessary parameters for a critically-damped circuit given the necessary inputs to calculate $K_0$ and graphs the resulting pulse. Another function is included to insert arbitrary values to simulate a single-mesh PFN with non-ideal $C, L$, or $V$.
 
 ### Flashlamp Emission
 TBA
