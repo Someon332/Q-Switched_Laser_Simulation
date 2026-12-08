@@ -19,7 +19,7 @@ The pulse forming network (PFN) is the circuit that generates the current to dri
 The reason this is difficult to do is because the flashlamp is not a traditional circuit element; it conducts electricity by generating a Xenon plasma. This means that the resistance of the flashlamp is dependent on the current flowing through it. However, the resistance of the flashlamp *also* determines the current flowing through it. 
 
 This can be modelled using a set of coupled first-order ODEs. 
-We start with a few given equations. The derivation of these will not be detailed here as it is beyond the scope of this project. 
+We start with a few given equations. The derivation of these will not be detailed here as it is beyond the scope of this project. Most important to note is the nonstandard equation relating current to the voltage across the flashlamp; for a flashlamp, it is not simply $V_R = IR$ but rather uses a different constant parameter $K_0$ and is proportional to $\sqrt{I(t)}$. This is simply the mathematical backing for why the resistance of the flashlamp is dependent on the current flowing through it. 
 
 $$ Q_C = CV_C$$ $$ V_R = K_0 \sqrt {I(t)}$$ $$V_L = LI'(t)$$
 
