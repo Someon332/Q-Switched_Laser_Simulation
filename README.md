@@ -87,6 +87,8 @@ x(0) =
 \end{bmatrix}
 $$
 
+Where $T_1 = 0$ due to the assumption of current initially being zero, and $T_2 = \frac{V_0}{L}$ due to there being no resistance, and thus $\frac{dI}{dt} = L/V$.
+
 For numerical solvers, we cannot actually set the initial condition of $I(0) = 0$. Instead, we can set it to some small initial value. From testing, the initial value of current, as long as it is not zero and is significantly below 1, does not affect the behavior of the circuit in simulation significantly. The reason these equations break down when extended to $t=0$ is because these equations are for a wall-stabilized regime of plasma, which cannot exist without current to maintain it. 
 
 This simulation makes the assumption that we can treat the resistance of the flashlamp as if the plasma is *always* wall-stabilized, while in reality there exists some time during the pulse where the plasma is still expanding to fill the inner diameter of the flashlamp. The reason I did this is because the equations governing the resistance of the flashlamp are much more complex when the plasma is not wall stabilized, and I was not able to find a good source to understand them well enough to implement into this project (although much effort was expended... perhaps in a future version when I have more time).
