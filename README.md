@@ -21,7 +21,7 @@ The pulse forming network (PFN) is the circuit that generates the current to dri
 </p>
 
 <p align="center">
-  <em>Single-mesh pulse-forming network, where R is the flashlamp.</em>
+  <em>Figure 1: Single-mesh pulse-forming network, where R is the flashlamp.</em>
 </p>
 
 The reason this is difficult to do is because the flashlamp is not a traditional circuit element; it conducts electricity by generating a Xenon plasma. This means that the resistance of the flashlamp is dependent on the current flowing through it. However, the resistance of the flashlamp *also* determines the current flowing through it. 
