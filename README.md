@@ -16,7 +16,10 @@ The simulation can be broken down into smaller parts that can be simulated and r
 ### Pulse Forming Network
 The pulse forming network (PFN) is the circuit that generates the current to drive the flashlamp. For single-mesh networks, where there is only a capacitor, inductor, and flashlamp, it can be modelled as a RLC circuit. 
 
-<img width="242" height="199" alt="image" src="https://github.com/user-attachments/assets/b8e3ad4c-a2d6-414b-bb0a-aaac960108f9"/>
+<p align="center">
+  <img src="[http://some_place.com/image.png](https://github.com/user-attachments/assets/b8e3ad4c-a2d6-414b-bb0a-aaac960108f9)"/>
+  <figcaption> Single-mesh pulse-forming network, where R is the flashlamp </figcaption>
+</p>
 *Figure 1: Single-mesh pulse-forming network, where R is the flashlamp*
 
 The reason this is difficult to do is because the flashlamp is not a traditional circuit element; it conducts electricity by generating a Xenon plasma. This means that the resistance of the flashlamp is dependent on the current flowing through it. However, the resistance of the flashlamp *also* determines the current flowing through it. 
