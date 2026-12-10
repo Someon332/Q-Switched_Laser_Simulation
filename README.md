@@ -31,7 +31,23 @@ Where F is the gas-fill pressure in torr, G has the value 450 for xenon and 850 
 
 Starting with Kirchhoff's Voltage Law, we can find the characteristic ODE for this system:
 
-$$V_C = V_R + V_L$$ $$V_C = K_0\sqrt{I(t)} + LI'(t)$$ $$\frac{dV_C}{dt} = \frac{K_0}{2\sqrt{I(t)}}I'(t) + LI''(t)$$ $$-\frac{I(t)}{C} = \frac{K_0}{2\sqrt{I(t)}}I'(t) + LI''(t)$$ $$I''(t) = -\frac{I(t)}{LC} -\frac{K_0}{2L\sqrt{I(t)}}I'(t) $$
+$$V_C = V_R + V_L$$ 
+
+Substitute standard equations:
+
+$$V_C = K_0\sqrt{I(t)} + LI'(t)$$ 
+
+Differentiate w.r.t. $t$:
+
+$$\frac{dV_C}{dt} = \frac{K_0}{2\sqrt{I(t)}}I'(t) + LI''(t)$$ 
+
+Substitute $$\frac{dV_C}{dt} = -\frac{I(t)}{C}$$ found by differentiating $Q=CV$:
+
+$$-\frac{I(t)}{C} = \frac{K_0}{2\sqrt{I(t)}}I'(t) + LI''(t)$$ 
+
+Solve for $$I''(t)$$:
+
+$$I''(t) = -\frac{I(t)}{LC} -\frac{K_0}{2L\sqrt{I(t)}}I'(t) $$
 
 However, most ODE solvers cannot directly numerically model second order ODEs. To allow MATLAB to solve this, we define two new variables: 
 
