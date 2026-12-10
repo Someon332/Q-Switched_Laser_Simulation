@@ -103,7 +103,7 @@ Since these equations were derived through experiment, we can validate our model
 
 This software automatically calculates the necessary parameters for a critically-damped circuit given the necessary inputs to calculate $K_0$ and graphs the resulting pulse. Another function is included to insert arbitrary values to simulate a single-mesh PFN with non-ideal $C, L$, or $V$.
 
-<img width="678" height="434" alt="image" src="https://github.com/user-attachments/assets/1b072883-8da5-48bb-b5db-029e808c4555" />
+<img width="652" height="428" alt="image" src="https://github.com/user-attachments/assets/7f607f61-3270-4f0f-bf07-54a7c43c69b7" />
 
 Using the arbitrary electrical values function we can construct a parameter sweep over some values of C. We can see that this simulation is capable of simulating 'true' critically damped circuits, however that they do not fully line up with the empirical equations. This further demonstrates that some error is introduced by the wall-stabilized plasma assumption we make, however it is also seen that the error is not too large and that this simulation is still useful. 
 
